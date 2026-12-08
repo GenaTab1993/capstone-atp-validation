@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or electro-optical ATP validation suite, please cite it using these metadata."
+authors:
+  - family-names: "Tabachnik"
+    given-names: "Genady"
+title: "Capstone System Integration & Monte Carlo ATP Validator"
+version: 1.0.0
+doi: 10.5281/zenodo.24985506 
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/GenaTab1993/capstone-atp-validation"
+keywords:
+  - electro-optics
+  - system-validation
+  - monte-carlo
+  - ray-tracing
+  - zemax
+  - ltspice
+  - python
