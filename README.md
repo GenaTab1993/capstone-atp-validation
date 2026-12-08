@@ -1,0 +1,59 @@
+# Capstone System Integration & ATP Validation (Project 12)
+
+A Python system-level model and Monte Carlo Acceptance Test Procedure (ATP) for a free-space optical communication link. The project validates end-to-end electrical and optical specifications across simulated builds before hardware assembly, evaluating key gates including ADC output voltage, encircled energy on the detector, and TIA −3 dB bandwidth.
+
+![Project 12 Validation Dashboard](docs/Dashboard_Cf1.5.png)
+
+---
+
+## Key Findings
+
+* **Overall Verdict:** The design achieves 100% yield in simulated ATP under baseline conditions.
+* **Model Comparison:** Transitioning from a textbook feedback formula to a full LTspice AC simulation refined bandwidth calculations and improved yield modeling accuracy.
+* **Mechanical Alignment Budget:** Total pointing error per axis must remain within specified tolerances to maintain target yields above 95%, integrating data from Zemax Monte Carlo tolerancing trials.
+
+---
+
+## Where the Data Comes From
+
+* **Measured on Hardware:** Ambient temperature and barometric pressure logged from a BME280 sensor on Raspberry Pi 3B+.
+* **Simulated (Zemax & LTspice):** Encircled energy lookup tables, laser steady-state current, bias offsets, and focus/pointing error distributions from Monte Carlo trials.
+* **Engineering Assumptions:** Standard component tolerances, slope efficiency, responsivity, and optical coupling factors.
+
+---
+
+## Related Repositories
+
+* **Optical Tolerancing (Project 10):** [zemax-optical-tolerancing-monte-carlo](https://github.com/GenaTab1993/zemax-optical-tolerancing-monte-carlo)
+* **Electro-Optical Circuit & Channel (Project 11):** [ltspice-electro-optical-transceiver](https://github.com/GenaTab1993/ltspice-electro-optical-transceiver)
+* **Hardware Telemetry Baseline (Raspberry Pi):** [bme280-telemetry-validator](https://github.com/GenaTab1993/bme280-telemetry-validator)
+
+---
+
+## Quick Start
+
+Install dependencies and execute the validation and comparison scripts:
+
+```bash
+pip install -r requirements.txt
+python -m capstone_atp.validator --data-dir data/inputs --out docs --seed 42
+python -m capstone_atp.compare_designs docs
+pytest -q
+```
+
+---
+
+## Repository Structure
+
+* `capstone_atp/` — Core simulation engine, ray tracer, and design comparison scripts.
+* `data/inputs/` — Raw LTspice exports and Zemax Monte Carlo tolerancing tables.
+* `docs/` — Generated ATP reports, summary dashboards, and portfolio summaries.
+* `tests/` — Automated `pytest` verification suite.
+
+---
+
+## Known Limitations & Next Steps
+
+* Results depend on simulated component and alignment tolerances until physical hardware characterization.
+* The LT1818 TIA negative voltage output requires downstream inverting and protection stages for ADC compatibility.
+* Fixed detector geometry and source parameters apply.
