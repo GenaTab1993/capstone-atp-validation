@@ -28,6 +28,9 @@ A Python system-level model and Monte Carlo Acceptance Test Procedure (ATP) for 
 * **Electro-Optical Circuit & Channel (Project 11):** [ltspice-electro-optical-transceiver](https://github.com/GenaTab1993/ltspice-electro-optical-transceiver)
 * **Hardware Telemetry Baseline (Raspberry Pi):** [bme280-telemetry-validator](https://github.com/GenaTab1993/bme280-telemetry-validator)
 
+For complete optical design reports, acceptance test procedure (ATP) logs, thermal wavefront analyses, and multi-system validation documentation across additional projects, view the full portfolio:
+
+* **[Engineering Portfolio – Genady Tabachnik (Google Docs)](https://docs.google.com/document/d/1Tb6pgupiTu2QQavw6dolYQGQl6Y3FALmsouG02qJByU/edit?usp=drive_link)**
 ---
 
 ## Quick Start
