@@ -69,3 +69,14 @@ pytest -q
 * Results depend on simulated component and alignment tolerances until physical hardware characterization.
 * The LT1818 TIA negative voltage output requires downstream inverting and protection stages for ADC compatibility.
 * Fixed detector geometry and source parameters apply.
+
+## Citation 
+
+* **Academic Citation:** Click **"Cite this repository"** in the right sidebar (configured via [`CITATION.cff`](CITATION.cff)) or cite `DOI: 10.5281/zenodo.24985505`.
+
+
+## License
+This project is licensed under the Apache License 2.0.
+
+
+ה
