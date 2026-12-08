@@ -1,0 +1,48 @@
+========================================================================
+  PROJECT 12: CAPSTONE SYSTEM INTEGRATION & ATP VALIDATION REPORT
+========================================================================
+Telemetry Source      : LTspice(Project_11_LTspice_export.txt)
+Lab Baseline (BME280) : T = 24.43 degC, P = 1009.92 hPa
+Laser Plateau Current : 219.96 mA
+Nominal Link Output   : 2.995 V (signal 2.975 V + bias offset 20.0 mV + dark 0.02 mV)
+Detector Capture (EE) : 100.00% within 400 um PIN radius (ray-traced)
+Nominal TIA Bandwidth : 10.61 MHz (Spec: >= 10.00 MHz)
+Thermal Sweep (15-60C): 2.995 V to 2.995 V (Max Dark: 0.33 mV, min EE 100.00%)
+------------------------------------------------------------------------
+System Monte Carlo    : N = 5000 | Mean = 2.995 V | 1-Sigma = 52.9 mV
+Min / Max MC Output   : 2.767 V / 3.211 V (ADC Ceiling: 3.30 V)
+MC -3dB Bandwidth     : Mean = 10.61 MHz | Min = 9.38 MHz
+End-to-End ATP Yield  : 92.3% (4613/5000 builds qualified) [REVIEW REQUIRED]
+------------------------------------------------------------------------
+ATP Gate Failure Breakdown (a build can fail several gates):
+  * Low Signal (< 2.50 V)                   : 0 builds failed
+  * ADC Saturation (> 3.30 V)               : 0 builds failed
+  * Low Optical Capture (< 98.0%)           : 0 builds failed
+  * Bandwidth Violation (< 10.0 MHz)        : 387 builds failed
+------------------------------------------------------------------------
+Tolerance Inputs:
+  Focus sigma    = 0.089 mm   [Project 10 Monte Carlo (N=100)]
+  Pointing sigma = 0.045 deg/axis, lens only [Zemax tolerance replay, lens-only (N=100)]
+  Mount sigma    = 0.000 deg/axis [ASSUMPTION: laser/detector alignment is in no source file]
+Pointing budget for the yield target:
+  Not reachable: even zero pointing error gives Yield < 95% (another gate limits it, see breakdown)
+Yield sensitivity to total pointing sigma (N = 5000 each):
+  sigma_pointing = 0.05 deg -> Yield =  93.4%
+  sigma_pointing = 0.10 deg -> Yield =  90.1%
+  sigma_pointing = 0.15 deg -> Yield =  76.4%
+  sigma_pointing = 0.20 deg -> Yield =  58.7%
+  sigma_pointing = 0.30 deg -> Yield =  33.8%
+  sigma_pointing = 0.40 deg -> Yield =  21.4%
+------------------------------------------------------------------------
+Data provenance:
+  MEASURED  : ambient T and P (BME280 on Raspberry Pi 3B+)
+  SIMULATED : EE (own ray tracer on the Project 11 Zemax file), laser plateau and DC offset (LTspice),
+              back-focus and lens tilt/decenter spread (Project 10 Zemax Monte Carlo replay)
+  ASSUMED   : Rf/Cf/laser tolerances, slope efficiency, responsivity, coupling, mount alignment
+------------------------------------------------------------------------
+Notes:
+  * LTspice V(v_rx) is NEGATIVE (about -3 V). The ADC (0-3.3 V) needs polarity inversion and
+    protection against the -5 V rail; this model reports the magnitude.
+  * Bias offset origin (LT1818 input bias) is unverified against the SPICE model.
+  * TIA bandwidth is the feedback pole only (no GBW or input capacitance); LTspice shows ~20% more.
+========================================================================
