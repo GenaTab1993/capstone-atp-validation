@@ -5,7 +5,9 @@
 ![LTspice](https://img.shields.io/badge/LTspice-SPICE_Cosimulation-orange.svg)
 ![Python](https://img.shields.io/badge/Python-3.8%2B-green.svg)
 ![Status](https://img.shields.io/badge/Status-Approved-brightgreen.svg)
+[![DOI](https://zenodo.org/badge/github/1488822292.svg)](https://doi.org/10.5281/zenodo.24985505)
 
+>  [**Latest Release**](https://github.com/GenaTab1993/capstone-atp-validation/releases/tag/v1.0.0)
 ---
 A Python system-level model and Monte Carlo Acceptance Test Procedure (ATP) for a free-space optical communication link. The project validates end-to-end electrical and optical specifications across simulated builds before hardware assembly, evaluating key gates including ADC output voltage, encircled energy on the detector, and TIA −3 dB bandwidth.
 
