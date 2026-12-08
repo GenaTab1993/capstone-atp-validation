@@ -1,0 +1,7 @@
+LTspice 26.0.2 AC analysis of the TIA (.ac dec 100 10k 200Meg, .step param Cf list), Rf = 10k, C2 = 5p, LT1818.
+Measurement log from the LTspice run (Project 12, Dec 2026). Step order in the log: step 1 = Cf 1.4 pF, step 2 = Cf 1.5 pF.
+
+  g0   (gain at 10 kHz, V/A):  step 1  79.9961 dB   step 2  79.9961 dB
+  pk   (max over 10 kHz..200 MHz): step 1  79.9961 dB  step 2  79.9961 dB   -> no peaking
+  f3db (mag = 7071 ohm):       step 1  13905272.7764 Hz (Cf = 1.4 pF)
+                               step 2  12567322.2436 Hz (Cf = 1.5 pF)

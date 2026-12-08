@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+ee_tolerance_trials.csv
