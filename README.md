@@ -18,7 +18,7 @@ A Python system-level model and Monte Carlo Acceptance Test Procedure (ATP) for 
 ## Key Findings
 
 * **Overall Verdict:** The design achieves 100% yield in simulated ATP under baseline conditions.
-* **Model Comparison:** Transitioning from a textbook feedback formula to a full LTspice AC simulation refined bandwidth calculations and improved yield modeling accuracy.
+* **Model Comparison:** Replacing a conservative single-pole textbook estimate with an empirically calibrated SPICE bandwidth model (`12.57–12.68 MHz`) refined bandwidth calculations and improved simulated ATP yield accuracy (`92.3% → 100%`).
 * **Mechanical Alignment Budget:** Total pointing error per axis must remain within specified tolerances to maintain target yields above 95%, integrating data from Zemax Monte Carlo tolerancing trials.
 
 ---
